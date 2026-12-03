@@ -1,0 +1,29 @@
+{
+    "version": 2,
+    "default_profile": "work",
+    "profiles": {
+        "work": {
+            "description": "Daily development setup",
+            "browser": "chrome",
+            "delay": 0.3,
+            "items": [
+                { "type": "url", "target": "https://mail.google.com", "name": "Gmail" },
+                { "type": "url", "target": "https://github.com/notifications", "name": "GitHub" },
+                { "type": "url", "target": "https://calendar.google.com", "name": "Calendar" },
+                { "type": "app", "target": "code", "args": ["%USERPROFILE%\\Projects\\api"], "name": "VS Code" },
+                { "type": "path", "target": "%USERPROFILE%\\Projects\\api", "name": "Project folder" },
+                { "type": "app", "target": "slack", "enabled": false }
+            ]
+        },
+        "study": {
+            "description": "Learning and notes",
+            "browser": null,
+            "delay": 0,
+            "items": [
+                "youtube.com",
+                "https://docs.python.org/3/",
+                { "type": "path", "target": "~/Documents/notes.md" }
+            ]
+        }
+    }
+}

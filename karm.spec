@@ -1,18 +1,19 @@
 # -*- mode: python ; coding: utf-8 -*-
-
+# PyInstaller spec for the single-file karm.exe.
+# Build with:  pyinstaller karm.spec --clean --noconfirm
 
 a = Analysis(
     ['automation.py'],
-    pathex=[],
+    pathex=['.'],
     binaries=[],
     datas=[],
-    hiddenimports=[],
+    hiddenimports=['karm', 'karm.cli', 'karm.config', 'karm.launcher', 'karm.ui'],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=[],
+    excludes=['tkinter'],
     noarchive=False,
-    optimize=0,
+    optimize=1,
 )
 pyz = PYZ(a.pure)
 
@@ -26,7 +27,7 @@ exe = EXE(
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
-    upx=True,
+    upx=False,  # UPX-packed executables trigger antivirus false positives far more often
     upx_exclude=[],
     runtime_tmpdir=None,
     console=True,
