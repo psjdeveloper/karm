@@ -3,7 +3,7 @@
 ### Set it once. Get to work.
 
 [![CI](https://github.com/psjdeveloper/karm/actions/workflows/ci.yml/badge.svg)](https://github.com/psjdeveloper/karm/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.9%2B-blue)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -60,7 +60,7 @@ Install a specific version:
 
 ### Any platform (from source)
 
-Requires Python 3.9+.
+Requires Python 3.10+.
 
 ```bash
 pip install git+https://github.com/psjdeveloper/karm

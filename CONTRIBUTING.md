@@ -29,7 +29,8 @@ ruff check .        # lint
 pytest              # tests
 ```
 
-CI runs both on Windows, macOS and Linux for every push and pull request.
+CI runs both on Windows and Linux for every push and pull request. macOS is tested
+weekly and on demand (the "macOS" workflow), because hosted runners are often unavailable.
 
 ## Project layout
 

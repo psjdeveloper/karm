@@ -31,6 +31,7 @@ cross-platform workspace launcher.
 - `pyproject.toml` - install from source with `pip install .`.
 
 ### Changed
+- Requires Python 3.10 or newer (3.9 reached end-of-life in October 2025).
 - Configuration format v2. **Existing v1 configs (`{"websites": [...]}`) are
   migrated automatically** into a `default` profile - nothing to do.
 - Config writes are atomic and the previous version is kept as `config.json.bak`.

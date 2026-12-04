@@ -1,0 +1,23 @@
+name: macOS
+
+# Kept separate from CI: GitHub's hosted macOS runners are often capacity-constrained,
+# and a job that never gets a runner would mark every push as failed.
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[dev]"
+      - run: pytest --cov=karm --cov-report=term-missing

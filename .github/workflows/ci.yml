@@ -11,6 +11,7 @@ permissions:
 jobs:
   lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,9 +25,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
-        python: ["3.9", "3.12", "3.13"]
+        os: [windows-latest, ubuntu-latest]
+        python: ["3.10", "3.12", "3.13"]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,14 +38,18 @@ jobs:
       - run: pytest --cov=karm --cov-report=term-missing
 
   build-windows:
-    needs: test
+    # Depends only on lint and runs the tests itself, so a slow or unavailable
+    # runner on another OS can never block building karm.exe.
+    needs: lint
     runs-on: windows-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyinstaller
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
       - run: pyinstaller karm.spec --clean --noconfirm
       - name: Smoke test
         shell: pwsh

@@ -7,7 +7,7 @@ name = "karm"
 dynamic = ["version"]
 description = "Set it once. Get to work. Open your websites, apps and folders with one command."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{ name = "Prasoon" }, { name = "Hanzla Baig", email = "Hanzlabaig.real@gmail.com" }]
 keywords = ["cli", "productivity", "workspace", "launcher", "automation"]
 classifiers = [
@@ -43,7 +43,7 @@ addopts = "-ra"
 
 [tool.ruff]
 line-length = 130
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
